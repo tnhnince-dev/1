@@ -1,0 +1,3 @@
+- Motor: Godot 4.5.1 (GDScript). Hedef: Android, dikey ekran (1080x1920).
+- Stil: Süre sınırı yok, rahatlatıcı Arcade Idle. Önce geçici renkli kutularla (ColorRect/Placeholder) çalış, görselleri sonra bağlayacağız.
+- Her adımda sadece istediğim tek dosyayı/özelliği yaz ve nasıl test edeceğimi söyle.
