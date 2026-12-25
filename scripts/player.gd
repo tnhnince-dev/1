@@ -9,7 +9,8 @@ extends CharacterBody2D
 @export var deceleration: float = 2400.0
 @export var joystick: FloatingJoystick
 
-const HALF_SIZE := Vector2(50, 50)
+# Görselin kapladığı alan. (0, 0) noktası karakterin ayaklarının ortasıdır.
+const BODY_RECT := Rect2(-52, -236, 104, 240)
 
 
 func _physics_process(delta: float) -> void:
@@ -20,9 +21,9 @@ func _physics_process(delta: float) -> void:
 	_keep_on_screen()
 
 
-# Şimdilik kamera yok: kare ekranın dışına çıkıp kaybolmasın.
+# Şimdilik kamera yok: karakter ekranın dışına çıkıp kaybolmasın.
 func _keep_on_screen() -> void:
-	var clamped := position.clamp(HALF_SIZE, get_viewport_rect().size - HALF_SIZE)
+	var clamped := position.clamp(-BODY_RECT.position, get_viewport_rect().size - BODY_RECT.end)
 	if clamped.x != position.x:
 		velocity.x = 0.0
 	if clamped.y != position.y:
